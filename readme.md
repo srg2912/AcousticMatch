@@ -31,7 +31,6 @@ AcousticMatch is a full-stack, machine learning-powered music recommendation eng
 
 3. **Install dependencies**:
    ```bash
-   cd server
    pip install -r requirements.txt
    ```
 
