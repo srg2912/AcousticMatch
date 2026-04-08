@@ -1,0 +1,4 @@
+.env
+./server/__pycache__
+.venv
+project_description.txt

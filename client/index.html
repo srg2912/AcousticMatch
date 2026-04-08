@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Style Recommender</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="logo">
+                <svg viewBox="0 0 24 24" class="logo-icon">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/>
+                </svg>
+                <h1>Acoustic Match</h1>
+            </div>
+            <p class="subtitle">Discover songs with similar sonic DNA</p>
+        </header>
+
+        <main class="main-content">
+            <div class="search-card">
+                <div class="input-group">
+                    <label for="song-input" class="input-label">Find a song from our dataset</label>
+                    <div class="autocomplete-wrapper">
+                        <input 
+                            type="text" 
+                            id="song-input" 
+                            class="song-input" 
+                            placeholder="Start typing a song title..." 
+                            autocomplete="off"
+                        >
+                        <div id="suggestions-list" class="suggestions-list hidden"></div>
+                    </div>
+                    <span class="input-hint">Only songs available in the dataset can be selected</span>
+                </div>
+
+                <div id="selection-display" class="selection-display hidden">
+                    <div class="selection-label">Selected:</div>
+                    <div class="selection-content">
+                        <span id="selected-title" class="selected-title"></span>
+                        <span id="selected-artist" class="selected-artist"></span>
+                    </div>
+                    <button id="clear-selection" class="clear-btn" aria-label="Clear selection">×</button>
+                </div>
+
+                <button id="recommend-btn" class="recommend-btn" disabled>
+                    <span class="btn-text">Get Recommendations</span>
+                    <div class="loading-spinner hidden">
+                        <div class="spinner-ring"></div>
+                    </div>
+                </button>
+            </div>
+
+            <div id="results-section" class="results-section hidden">
+                <div class="results-header">
+                    <h2>Top Matches</h2>
+                    <span class="results-count">Based on cosine similarity of audio features</span>
+                </div>
+                <div id="results-list" class="results-list"></div>
+            </div>
+
+            <div id="error-display" class="error-display hidden">
+                <div class="error-icon">⚠</div>
+                <p class="error-text"></p>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Powered by Cosine Similarity • Spotify Style Recommender Engine</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
